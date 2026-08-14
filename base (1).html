@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Início - Lista de Livros{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">Livros Cadastrados</h3>
+        <span class="badge bg-light text-dark">{{ livros|length }} livros encontrados</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Código ISBN</th>
+                        <th scope="col">Título do Livro</th>
+                        <th scope="col">Autor da Obra</th>
+                        <th scope="col">Ano de Publicação</th>
+                        <th scope="col">Gênero Literário</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for livro in livros %}
+                    <tr>
+                        <td><span class="badge bg-secondary font-monospace">{{ livro.isbn }}</span></td>
+                        <td class="fw-bold">{{ livro.titulo }}</td>
+                        <td>{{ livro.autor }}</td>
+                        <td>{{ livro.ano }}</td>
+                        <td><span class="badge bg-info text-dark">{{ livro.genero }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">Nenhum livro cadastrado na biblioteca.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div> 
+{% endblock %}
